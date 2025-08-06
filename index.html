@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Phone Book</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="custom-navbar">
+        <div class="navbar-brand">📞 My Phone Book</div>
+        <ul class="navbar-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Contacts</a></li>
+            <li><a href="#">Settings</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <div class="panel panel-info">
+            <div class="panel-heading">
+                <h3>Phone Book</h3>
+            </div>
+
+            <div class="panel-body">
+                <!-- Search and Filters -->
+                <div class="search-container">
+                    <div class="search-group-row">
+                        <div class="search-group">
+                            <label for="searchInput">Search:</label>
+                            <input type="text" id="searchInput" class="form-control" placeholder="Search by name" />
+                        </div>
+                        <div class="list-actions">
+                            <a href="#" id="clearBtn" title="Delete All Contacts"
+                                style="font-size:20px; cursor:pointer;" class="action-icon">🗑️</a>
+                            <a href="#" id="restoreBtn" title="Restore Contacts" style="font-size:20px; cursor:pointer;"
+                                class="action-icon">↺</a>
+                            <a href="#" id="openAddPopupBtn" title="Add Contact" class="action-icon">➕</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contacts-list">
+                    <ul>
+                        <!-- כאן נייצר את רשימת אנשי הקשר דינמית -->
+                    </ul>
+                </div>
+
+                <!-- Contact Details Card -->
+                <div class="contact-details-card" id="contactDetails" style="display:none;">
+                    <div class="card-box">
+                        <button class="close-btn" id="closeDetails">×</button>
+
+                        <!-- תצוגת פרטי איש קשר -->
+                        <div id="viewMode">
+                            <img id="detailPhoto" class="card-photo" src="" alt="Contact photo" />
+                            <h2 id="detailName"></h2>
+                            <p><strong>Phone:</strong> <span id="detailPhone"></span></p>
+                            <p><strong>Email:</strong> <span id="detailEmail"></span></p>
+                            <p><strong>Address:</strong> <span id="detailAddress"></span></p>
+                            <p><strong>Note:</strong> <span id="detailNote"></span></p>
+                            <div class="card-actions">
+                                <span title="Edit" class="action-icon edit-icon">✏️</span>
+                                <span title="Delete" class="action-icon delete-icon">🗑️</span>
+                            </div>
+                        </div>
+
+                        <!-- טופס עריכה, מוסתר בהתחלה -->
+                        <form id="editForm" style="display:none;">
+                            <div class="form-row"><label>Name: </label><input type="text" id="editName" required /></div>
+                            <div class="form-row"><label>Phone: </label><input type="tel" id="editPhone" required /></div>
+                            <div class="form-row"><label>Email: </label><input type="email" id="editEmail" /></div>
+                            <div class="form-row"><label>Address: </label><input type="text" id="editAddress" /></div>
+                            <div class="form-row"><label>Note: </label><input type="text" id="editNote" /></div>
+                            <div class="form-buttons">
+                                <button type="submit" >Save</button>
+                                <button type="button" id="cancelEdit">Cancel</button>
+                            </div>
+                            <div id="message"></div>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add / Edit Contact Form -->
+
+
+            <!-- פופאפ הוספת איש קשר -->
+            <div id="addPopup" class="popup-overlay" style="display: none;">
+                <div class="popup-content">
+                    <button class="close-btn" id="closeAddPopup">×</button>
+                    <h3>Add New Contact</h3>
+                    <form id="popupAddContactForm">
+                        <label>Name:
+                            <input type="text" id="popupName" required />
+                        </label>
+
+                        <label>Phone:
+                            <input type="tel" id="popupPhone" required />
+                        </label>
+
+                        <label>Email:
+                            <input type="email" id="popupEmail" />
+                        </label>
+
+                        <label>Address:
+                            <input type="text" id="popupAddress" />
+                        </label>
+
+                        <label>Note:
+                            <input type="text" id="popupNote" />
+                        </label>
+
+                        <button type="submit">Add</button>
+                        <button type="button" id="cancelAddPopup">Cancel</button>
+                    </form>
+                </div>
+            </div>
+
+
+            <!-- Footer -->
+            <div class="panel-footer">
+                <div class="copyright">&copy; 2025 My Phone Book. All rights reserved.</div>
+            </div>
+        </div>
+    </div>
+    <script src="JavaScript.js"></script>
+</body>
+
+</html>
